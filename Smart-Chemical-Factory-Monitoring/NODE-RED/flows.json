@@ -1,0 +1,1150 @@
+[
+    {
+        "id": "d3e3b5ed5d7621a0",
+        "type": "tab",
+        "label": "Flow 1",
+        "disabled": false,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "f41b6af67db00a64",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "235c878fc4f3963d",
+        "page": "",
+        "ui": "",
+        "name": "Factory Header",
+        "order": 1,
+        "width": "12",
+        "height": "4",
+        "head": "",
+        "format": "<template>\n<div class=\"factory-header\">\n\n<h1>🏭 SMART CHEMICAL FACTORY</h1>\n\n<p>Monitoring & Safety System</p>\n\n<div class=\"online\">\n🟢 SYSTEM ONLINE\n</div>\n\n<div id=\"clock\"></div>\n\n</div>\n</template>\n\n<script>\nexport default {\nmounted(){\n\nsetInterval(()=>{\n\nconst now=new Date();\n\ndocument.getElementById(\"clock\").innerHTML=\nnow.toLocaleDateString()+\" | \"+now.toLocaleTimeString();\n\n},1000);\n\n}\n}\n</script>\n\n<style>\n\n.factory-header{\n\nbackground:linear-gradient(90deg,#0F172A,#1E40AF);\n\npadding:25px;\n\nborder-radius:18px;\n\ntext-align:center;\n\ncolor:white;\n\nbox-shadow:0 6px 20px rgba(0,0,0,.4);\n\n}\n\n.factory-header h1{\n\nmargin:0;\n\nfont-size:34px;\n\n}\n\n.factory-header p{\n\nmargin-top:10px;\n\nfont-size:18px;\n\ncolor:#CBD5E1;\n\n}\n\n.online{\n\ndisplay:inline-block;\n\nmargin-top:15px;\n\nbackground:#22C55E;\n\npadding:8px 18px;\n\nborder-radius:20px;\n\nfont-weight:bold;\n\n}\n\n#clock{\n\nmargin-top:15px;\n\nfont-size:18px;\n\ncolor:#FACC15;\n\nfont-weight:bold;\n\n}\n\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "922a92be4696bb3e",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "3019891eb482ad0d",
+        "page": "",
+        "ui": "",
+        "name": "Temperature Card",
+        "order": 2,
+        "width": "3",
+        "height": "5",
+        "head": "",
+        "format": "<template>\n\n<div :class=\"['sensor-card', cardColor]\">\n\n    <div class=\"icon\">🌡</div>\n\n    <div class=\"title\">\n        TEMPERATURE\n    </div>\n\n    <div class=\"value\">\n        {{ temp.toFixed(1) }} °C\n    </div>\n\n    <div class=\"status\">\n        {{ status }}\n    </div>\n\n</div>\n\n</template>\n\n<script>\nexport default {\n\n    data() {\n        return {\n            temp: 0\n        }\n    },\n\n    watch: {\n        msg: {\n            immediate: true,\n            deep: true,\n\n            handler(msg) {\n\n                this.temp = Number(msg.payload);\n\n            }\n        }\n    },\n\n    computed: {\n\n        cardColor() {\n\n            if (this.temp < 29)\n                return \"greenCard\";\n\n            else if (this.temp >= 29 && this.temp < 35)\n                return \"yellowCard\";\n\n            else\n                return \"redCard\";\n\n        },\n\n        status() {\n\n            if (this.temp < 29)\n                return \"🟢 NORMAL\";\n\n            else if (this.temp >= 29 && this.temp < 35)\n                return \"🟡 WARNING\";\n\n            else\n                return \"🔴 DANGER\";\n\n        }\n\n    }\n\n}\n</script>\n\n<style>\n\n.sensor-card{\n\nborder-radius:18px;\n\npadding:20px;\n\ntext-align:center;\n\ncolor:white;\n\nheight:100%;\n\nbox-shadow:0 8px 20px rgba(0,0,0,.35);\n\ntransition:all .5s ease;\n\n}\n\n/* ICON */\n\n.icon{\n\nfont-size:48px;\n\n}\n\n/* TITLE */\n\n.title{\n\nmargin-top:10px;\n\nfont-size:18px;\n\nfont-weight:bold;\n\nletter-spacing:1px;\n\n}\n\n/* VALUE */\n\n.value{\n\nmargin-top:18px;\n\nfont-size:38px;\n\nfont-weight:bold;\n\n}\n\n/* STATUS */\n\n.status{\n\nmargin-top:20px;\n\npadding:10px;\n\nborder-radius:20px;\n\nfont-size:18px;\n\nfont-weight:bold;\n\nbackground:rgba(255,255,255,.25);\n\n}\n\n/* GREEN */\n\n.greenCard{\n\nbackground:linear-gradient(135deg,#16A34A,#22C55E);\n\nanimation:greenPulse 2s infinite;\n\n}\n\n/* YELLOW */\n\n.yellowCard{\n\nbackground:linear-gradient(135deg,#F59E0B,#FACC15);\n\ncolor:black;\n\nanimation:yellowGlow 1.5s infinite;\n\n}\n\n/* RED */\n\n.redCard{\n\nbackground:linear-gradient(135deg,#B91C1C,#EF4444);\n\nanimation:redBlink .8s infinite;\n\n}\n\n/* GREEN ANIMATION */\n\n@keyframes greenPulse{\n\n0%{\n\ntransform:scale(1);\n\n}\n\n50%{\n\ntransform:scale(1.02);\n\n}\n\n100%{\n\ntransform:scale(1);\n\n}\n\n}\n\n/* YELLOW ANIMATION */\n\n@keyframes yellowGlow{\n\n0%{\n\nbox-shadow:0 0 10px #FACC15;\n\n}\n\n50%{\n\nbox-shadow:0 0 30px #FACC15;\n\n}\n\n100%{\n\nbox-shadow:0 0 10px #FACC15;\n\n}\n\n}\n\n/* RED ANIMATION */\n\n@keyframes redBlink{\n\n0%{\n\ntransform:scale(1);\n\nbox-shadow:0 0 10px red;\n\n}\n\n50%{\n\ntransform:scale(1.04);\n\nbox-shadow:0 0 35px red;\n\n}\n\n100%{\n\ntransform:scale(1);\n\nbox-shadow:0 0 10px red;\n\n}\n\n}\n\n</style>\n\n\n<style>\n    /* Page title */\n    .nrdb-ui-page-title,\n    .nrdb-ui-page h1,\n    .v-toolbar-title,\n    h1,\n    h2 {\n        color: white !important;\n        font-weight: bold !important;\n    }\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 670,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "1c2ed30ba43fc104",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/temperature",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 340,
+        "wires": [
+            [
+                "922a92be4696bb3e",
+                "c680052585138aef",
+                "b939fc0724fefa25",
+                "ab43e3610aa61d71",
+                "93a3c81c0015c0e4"
+            ]
+        ]
+    },
+    {
+        "id": "ab43e3610aa61d71",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 6",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 640,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "c680052585138aef",
+        "type": "switch",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "temmail",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gte",
+                "v": "35",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 320,
+        "y": 380,
+        "wires": [
+            [
+                "68e866ae32cef808"
+            ]
+        ]
+    },
+    {
+        "id": "68e866ae32cef808",
+        "type": "delay",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "delay1min",
+        "pauseType": "rate",
+        "timeout": "5",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "minute",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": true,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 490,
+        "y": 380,
+        "wires": [
+            [
+                "9e691930c64c97d9"
+            ]
+        ]
+    },
+    {
+        "id": "b88a6284f8728fae",
+        "type": "e-mail",
+        "z": "d3e3b5ed5d7621a0",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "sindhugv2005@gmail.com",
+        "dname": "tempmail",
+        "x": 860,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "9e691930c64c97d9",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "mail temp alter",
+        "func": "msg.topic = \"🚨 ALERT!! Temperature Threshold Exceeded\";\n\nmsg.payload =\n\"SMART CHEMICAL FACTORY\\n\\n\" +\n\n\"⚠ ALERT: Temperature Threshold Exceeded\\n\\n\" +\n\n\"Current Temperature : \" + msg.payload + \" °C\\n\\n\" +\n\n\"Threshold : 35 °C\\n\\n\" +\n\n\"Status : HIGH TEMPERATURE DETECTED\\n\\n\" +\n\n\"Recommended Action:\\n\" +\n\n\"• Check ventilation system.\\n\" +\n\n\"• Inspect nearby chemical storage.\\n\" +\n\n\"• Verify cooling equipment.\\n\" +\n\n\"• Ensure personnel safety.\\n\\n\" +\n\n\"This is an automated alert generated by the Smart Chemical Factory Monitoring System.\";\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 680,
+        "y": 380,
+        "wires": [
+            [
+                "b88a6284f8728fae"
+            ]
+        ]
+    },
+    {
+        "id": "b320482bf9052163",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "humi",
+        "topic": "team3/factory/humidity",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 90,
+        "y": 580,
+        "wires": [
+            [
+                "f764414c89bfd045",
+                "43a7f7f4646fc955",
+                "b939fc0724fefa25",
+                "33c9e06309c94f5a"
+            ]
+        ]
+    },
+    {
+        "id": "f764414c89bfd045",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "3019891eb482ad0d",
+        "page": "",
+        "ui": "",
+        "name": "HUMIDITY",
+        "order": 3,
+        "width": "3",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n\n<div class=\"container\">\n\n    <div class=\"title\">\n             💧 HUMIDITY\n    </div>\n\n    \n\n    <div :class=\"['circle', circleColor]\">\n\n        <div class=\"wave\" :style=\"{height: humidity + '%'}\"></div>\n\n        <div class=\"percent\">\n\n            {{humidity}}\n\n            <div class=\"percentSign\">%</div>\n\n            <div class=\"sensorName\">\n                HUMIDITY\n            </div>\n\n        </div>\n\n    </div>\n\n    <div :class=\"['status', statusColor]\">\n\n        {{status}}\n\n    </div>\n\n</div>\n\n</template>\n\n<script>\n\nexport default{\n\ndata(){\n\nreturn{\n\nhumidity:0\n\n}\n\n},\n\nwatch:{\n\nmsg:{\n\nimmediate:true,\n\ndeep:true,\n\nhandler(msg){\n\nthis.humidity=Math.round(Number(msg.payload));\n\n}\n\n}\n\n},\n\ncomputed:{\n\nstatus(){\n\nif(this.humidity<57)\n\nreturn \"🟢 NORMAL\";\n\nelse if(this.humidity<=70)\n\nreturn \"🟡 WARNING\";\n\nelse\n\nreturn \"🔴 DANGER\";\n\n},\n\ncircleColor(){\n\nif(this.humidity<57)\n\nreturn \"green\";\n\nelse if(this.humidity<=70)\n\nreturn \"yellow\";\n\nelse\n\nreturn \"red\";\n\n},\n\nstatusColor(){\n\nif(this.humidity<57)\n\nreturn \"greenText\";\n\nelse if(this.humidity<=70)\n\nreturn \"yellowText\";\n\nelse\n\nreturn \"redText\";\n\n}\n\n}\n\n}\n\n</script>\n\n<style>\n\n.container{\n\ntext-align:center;\n\nfont-family:Arial,Helvetica,sans-serif;\n\npadding:10px;\n\n}\n\n.title{\n\nfont-size:24px;\n\nfont-weight:bold;\n\nletter-spacing:2px;\n\ncolor:blue;\n\nmargin-bottom:4px;\n\n}\n\n.subtitle{\n\nfont-size:15px;\n\ncolor:#CBD5E1;\n\nmargin-bottom:18px;\n\n}\n\n.circle{\n\nposition:relative;\n\nwidth:170px;\n\nheight:158px;\n\nmargin:auto;\n\nborder-radius:50%;\n\noverflow:hidden;\n\nbackground:white;\n\nbox-shadow:0px 10px 30px rgba(0,0,0,.4);\n\ntransition:.5s;\n\n}\n\n.green{\n\nborder:6px solid #16A34A;\n\n}\n\n.yellow{\n\nborder:6px solid #FACC15;\n\n}\n\n.red{\n\nborder:6px solid #DC2626;\n\n}\n\n.wave{\n\nposition:absolute;\n\nbottom:0;\n\nwidth:100%;\n\nbackground:linear-gradient(#2563EB,#1D4ED8);\n\ntransition:height 1s;\n\nanimation:waterMove 4s ease-in-out infinite;\n\n}\n\n.wave::before{\n\ncontent:\"\";\n\nposition:absolute;\n\ntop:-18px;\n\nleft:-50%;\n\nwidth:200%;\n\nheight:35px;\n\nbackground:rgba(255,255,255,.5);\n\nborder-radius:45%;\n\nanimation:waveAnimation 3s linear infinite;\n\n}\n\n.percent{\n\nposition:absolute;\n\ntop:50%;\n\nleft:50%;\n\ntransform:translate(-50%,-50%);\n\nz-index:10;\n\nfont-size:48px;\n\nfont-weight:bold;\n\ncolor:#111827;\n\n}\n\n.percentSign{\n\nfont-size:22px;\n\nmargin-top:-5px;\n\n}\n\n.sensorName{\n\nfont-size:14px;\n\nfont-weight:bold;\n\nletter-spacing:2px;\n\nmargin-top:8px;\n\ncolor:#374151;\n\n}\n\n.status{\n\nmargin-top:22px;\n\nfont-size:20px;\n\nfont-weight:bold;\n\n}\n\n.greenText{\n\ncolor:#22C55E;\n\n}\n\n.yellowText{\n\ncolor:#FACC15;\n\n}\n\n.redText{\n\ncolor:#EF4444;\n\n}\n\n@keyframes waveAnimation{\n\n0%{\n\ntransform:translateX(0);\n\n}\n\n100%{\n\ntransform:translateX(-50%);\n\n}\n\n}\n\n@keyframes waterMove{\n\n0%{\n\ntransform:translateY(0);\n\n}\n\n50%{\n\ntransform:translateY(6px);\n\n}\n\n100%{\n\ntransform:translateY(0);\n\n}\n\n}\n\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 530,
+        "y": 580,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "43a7f7f4646fc955",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 520,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "c9fe64cd15dccc62",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/gas",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 800,
+        "wires": [
+            [
+                "29286d541c37df68",
+                "3b1474085f2de0d6",
+                "83aad4f5276684bc",
+                "d9346c97add4dd65",
+                "b939fc0724fefa25",
+                "5f5ad65eb613d344",
+                "7101d5c35099f815"
+            ]
+        ]
+    },
+    {
+        "id": "29286d541c37df68",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "function 4",
+        "func": "var gas = Number(msg.payload);\n\nif (gas <= 500) {\n    return [\n       \n        { payload: \"on2\" },           // Green ON\n        { payload: \"off1\" },          // Red OFF\n        { payload: \"off3\" }           // Yellow OFF\n    ];\n}\nelse if (gas <= 900) {\n    return [\n       \n        { payload: \"on3\" },           // Yellow ON\n        { payload: \"off1\" },          // Red OFF\n        { payload: \"off2\" }           // Green OFF\n    ];\n}\nelse {\n    return [\n        \n        { payload: \"on1\" },           // Red ON\n        { payload: \"off2\" },          // Green OFF\n        { payload: \"off3\" }           // Yellow OFF\n    ];\n}",
+        "outputs": 3,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 800,
+        "wires": [
+            [
+                "ad1ff8415768d10d"
+            ],
+            [
+                "795ed619cfac48d2"
+            ],
+            [
+                "0a7896825b01ac18"
+            ]
+        ]
+    },
+    {
+        "id": "ad1ff8415768d10d",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/LED",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1190,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "795ed619cfac48d2",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/LED",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1190,
+        "y": 800,
+        "wires": []
+    },
+    {
+        "id": "0a7896825b01ac18",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/LED",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1210,
+        "y": 880,
+        "wires": []
+    },
+    {
+        "id": "3b1474085f2de0d6",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 8",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 820,
+        "y": 720,
+        "wires": []
+    },
+    {
+        "id": "83aad4f5276684bc",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "3019891eb482ad0d",
+        "page": "",
+        "ui": "",
+        "name": "gas card ",
+        "order": 4,
+        "width": "3",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n  <div class=\"gas-container\">\n    <div class=\"gas-title\">GAS SENSOR MONITOR</div>\n    \n    <!-- Cylinder wrapper changes status colors dynamically -->\n    <div :class=\"['gas-cylinder', statusClass]\">\n      <!-- The dynamic fluid level scales up to 1000 PPM max capacity -->\n      <div class=\"gas-fill\" :style=\"{ height: boundedHeight + '%' }\"></div>\n      \n      <!-- Center Display Value -->\n      <div class=\"gas-value\">\n        <div>{{ currentVal }}</div>\n        <div class=\"gas-unit\">PPM</div>\n      </div>\n    </div>\n    \n    <!-- Bottom Status Text with conditional messaging and alerts -->\n    <div :class=\"['gas-status', textStatusClass]\">\n      <span v-if=\"currentVal >= 900\">⚠️ CRITICAL: EVACUATE NOW</span>\n      <span v-else-if=\"currentVal > 500 && currentVal < 900\">⚡ WARNING: ELEVATED LEVELS</span>\n      <span v-else>✓ SYSTEM SAFE</span>\n    </div>\n  </div>\n</template>\n\n<script>\nexport default {\n  data() {\n    return {\n      currentVal: 0\n    }\n  },\n  computed: {\n    // Dynamic status classes based on your rules\n    statusClass() {\n      if (this.currentVal >= 900) return 'cylinderDanger';\n      if (this.currentVal > 500) return 'cylinderWarning';\n      return 'cylinderSafe';\n    },\n    textStatusClass() {\n      if (this.currentVal >= 900) return 'gasDanger';\n      if (this.currentVal > 500) return 'gasWarning';\n      return 'gasSafe';\n    },\n    // Map 0 - 1000 PPM to 0% - 100% fill height smoothly\n    boundedHeight() {\n      let percentage = (this.currentVal / 1000) * 100;\n      return Math.min(Math.max(percentage, 0), 100);\n    }\n  },\n  watch: {\n    msg: {\n      handler(newMsg) {\n        if (newMsg && typeof newMsg.payload !== 'undefined') {\n          this.currentVal = Number(newMsg.payload);\n          \n          // Sound the browser buzzer ONLY if levels cross the critical 700 threshold\n          if (this.currentVal >= 900) {\n            this.triggerBuzzer();\n          }\n        }\n      },\n      deep: true,\n      immediate: true\n    }\n  },\n  methods: {\n    triggerBuzzer() {\n      try {\n        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();\n        const oscillator = audioCtx.createOscillator();\n        const gainNode = audioCtx.createGain();\n        \n        oscillator.type = 'sawtooth';\n        oscillator.frequency.setValueAtTime(950, audioCtx.currentTime); // Industrial alarm frequency\n        gainNode.gain.setValueAtTime(0.3, audioCtx.currentTime); \n        \n        oscillator.connect(gainNode);\n        gainNode.connect(audioCtx.destination);\n        \n        oscillator.start();\n        setTimeout(() => audioCtx.close(), 250); // Sharp, rapid intermittent beeping\n      } catch (e) {\n        console.error(\"Audio Context blocked or failed:\", e);\n      }\n    }\n  }\n}\n</script>\n\n<style scoped>\n.gas-container {\n  width:100%;\n  height:100%;\n  display:flex;\n  flex-direction:column;\n  justify-content:center;\n  align-items:center;\n  font-family:Arial,Helvetica,sans-serif;\n  overflow:hidden;\n  padding: 15px 0;\n}\n.gas-title {\n  font-size:20px;\n  font-weight:bold;\n  margin-bottom:15px;\n  color:#4169e1;\n  letter-spacing:1px;\n}\n.gas-cylinder {\n  position:relative;\n  width:120px;\n  height:260px;\n  border-radius:18px;\n  overflow:hidden;\n  background:#E5E7EB;\n  transition:.5s;\n  box-shadow:0 10px 25px rgba(0,0,0,.35);\n}\n.cylinderSafe {\n  border:5px solid #16A34A;\n}\n.cylinderWarning {\n  border:5px solid #EA580C; /* Solid industrial Orange border */\n}\n.cylinderDanger {\n  border:5px solid #DC2626;\n  animation:dangerBlink .8s infinite;\n}\n.gas-fill {\n  position:absolute;\n  bottom:0;\n  width:100%;\n  background:linear-gradient(#60A5FA,#2563EB);\n  transition:height .5s ease-out;\n}\n.gas-fill::before {\n  content:\"\";\n  position:absolute;\n  width:200%;\n  height:25px;\n  top:-12px;\n  left:-50%;\n  background:rgba(255,255,255,.55);\n  border-radius:45%;\n  animation:waveMove 2s linear infinite;\n}\n.gas-value {\n  position:absolute;\n  top:50%;\n  left:50%;\n  transform:translate(-50%,-50%);\n  text-align:center;\n  z-index:5;\n  color:#111827;\n  font-weight:bold;\n  font-size:32px;\n}\n.gas-unit {\n  font-size:14px;\n  margin-top:2px;\n}\n.gas-status {\n  margin-top:15px;\n  font-size:14px;\n  font-weight:bold;\n  text-align:center;\n}\n.gasSafe {\n  color:#16A34A;\n}\n.gasWarning {\n  color:#EA580C;\n}\n.gasDanger {\n  color:#DC2626;\n  animation:textBlink .8s infinite;\n}\n@keyframes waveMove {\n  0% { transform:translateX(0); }\n  100% { transform:translateX(-50%); }\n}\n@keyframes dangerBlink {\n  0% { box-shadow:0 0 10px rgba(220,38,38,0.5); }\n  50% { box-shadow:0 0 25px rgba(220,38,38,0.9); }\n  100% { box-shadow:0 0 10px rgba(220,38,38,0.5); }\n}\n@keyframes textBlink {\n  0% { opacity:1; }\n  50% { opacity:.4; }\n  100% { opacity:1; }\n}\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 840,
+        "y": 860,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2dd6682b6f17d9cf",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "Distance",
+        "topic": "team3/factory/distance",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 80,
+        "y": 1040,
+        "wires": [
+            [
+                "089a2a580cf15a0d",
+                "a5d67a323d1c584e",
+                "9e31a859be520ab8",
+                "b939fc0724fefa25",
+                "2a65148daa677b2b"
+            ]
+        ]
+    },
+    {
+        "id": "089a2a580cf15a0d",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "tank",
+        "func": "let distance = Number(msg.payload);\n\nlet maxDistance = 30;\n\n// Calculate tank percentage\nlet percentage = Math.round(((maxDistance - distance) / maxDistance) * 100);\n\n// Limit percentage\npercentage = Math.max(0, Math.min(100, percentage));\n\nlet status = \"\";\nlet ledMsg = \"\";\n\nif (percentage >= 80)\n{\n    status = \"TANK FULL\";\n    ledMsg = \"on4\";      // White LED ON\n}\nelse if (percentage >= 40)\n{\n    status = \"TANK MEDIUM\";\n    ledMsg = \"off4\";     // White LED OFF\n}\nelse\n{\n    status = \"TANK EMPTY\";\n    ledMsg = \"off4\";     // White LED OFF\n}\n\n// Output 1 → LCD\nlet lcdMsg = {\n    payload: status + \"\\n\" + percentage + \"%\"\n};\n\n// Output 2 → LED\nlet led = {\n    payload: ledMsg\n};\n\nreturn [lcdMsg, led];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 810,
+        "y": 1220,
+        "wires": [
+            [
+                "c34ac60ed0a9fa3c",
+                "58e61875bcf5089b"
+            ],
+            [
+                "d63810bdaa121514"
+            ]
+        ]
+    },
+    {
+        "id": "c34ac60ed0a9fa3c",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "topic": "team3/factory/lcd",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1210,
+        "y": 1140,
+        "wires": []
+    },
+    {
+        "id": "58e61875bcf5089b",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "dist",
+        "topic": "team3/factory/lcd",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1190,
+        "y": 1220,
+        "wires": []
+    },
+    {
+        "id": "d63810bdaa121514",
+        "type": "mqtt out",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "led",
+        "topic": "team3/factory/LED",
+        "qos": "0",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "0a5067ecacc59d8b",
+        "x": 1210,
+        "y": 1300,
+        "wires": []
+    },
+    {
+        "id": "a5d67a323d1c584e",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 9",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 1020,
+        "wires": []
+    },
+    {
+        "id": "9e31a859be520ab8",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "3019891eb482ad0d",
+        "page": "",
+        "ui": "",
+        "name": "storage tank",
+        "order": 5,
+        "width": "3",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n  <div class=\"tank-container\">\n    <div class=\"tank-title\">\n      🛢 STORAGE TANK\n    </div>\n\n    <!-- Industrial Pill-Shaped Vessel Container -->\n    <div :class=\"['industrial-vessel', tankBorder]\">\n      <!-- Curved Top Cap Overlay for Industrial Realism -->\n      <div class=\"vessel-cap\"></div>\n\n      <!-- Liquid Level Fill -->\n      <div :class=\"['liquid', liquidColor]\" :style=\"{ height: level + '%' }\"></div>\n\n      <!-- Glass reflection sheen overlay -->\n      <div class=\"glass-sheen\"></div>\n\n      <!-- Center Percentage Meter -->\n      <div class=\"percentage\">\n        {{ level }}%\n      </div>\n    </div>\n\n    <!-- Status Display Block -->\n    <div class=\"tank-info\">\n      <div class=\"tank-text\">Silo Volume (Distance: {{ distance }} cm)</div>\n      <div :class=\"['tank-status', statusColor]\">\n        {{ status }}\n      </div>\n    </div>\n  </div>\n</template>\n\n<script>\n  export default {\n  data() {\n    return {\n      // Default to 100cm (empty tank)\n      distance: 100 \n    }\n  },\n  watch: {\n    msg: {\n      immediate: true,\n      deep: true,\n      handler(newMsg) {\n        if (newMsg && typeof newMsg.payload !== 'undefined') {\n          this.distance = Number(newMsg.payload);\n        }\n      }\n    }\n  },\n  computed: {\n    // Converts distance (0 to 100cm) into physical fill percentage (100% to 0%)\n    level() {\n      const fill = 100 - this.distance;\n      return Math.max(0, Math.min(100, fill));\n    },\n    status() {\n      if (this.distance >= 100) return \"🔴 TANK IS EMPTY\";\n      if (this.distance > 70) return \"🟡 LOW LEVEL\";\n      if (this.distance >= 30) return \"🟢 NORMAL LEVEL\";\n      if (this.distance >= 10) return \"⚠️ ALERT: ALMOST FULL\";\n      return \"🚨 CRITICAL: TANK FULL\";\n    },\n    tankBorder() {\n      if (this.distance >= 100) return \"emptyBorder\";\n      if (this.distance > 70) return \"yellowBorder\";\n      if (this.distance >= 30) return \"greenBorder\";\n      if (this.distance >= 10) return \"orangeBorder\";\n      return \"redBorder\"; // Tank full alert\n    },\n    statusColor() {\n      if (this.distance >= 100) return \"emptyText\";\n      if (this.distance > 70) return \"yellowText\";\n      if (this.distance >= 30) return \"greenText\";\n      if (this.distance >= 10) return \"orangeText\";\n      return \"redText\";\n    },\n    liquidColor() {\n      if (this.distance >= 100) return \"emptyLiquid\";\n      if (this.distance > 70) return \"yellowLiquid\";\n      if (this.distance >= 30) return \"greenLiquid\";\n      if (this.distance >= 10) return \"orangeLiquid\";\n      return \"redLiquid\";\n    }\n  }\n}\n</script>\n\n<style scoped>\n  .tank-container {\n    display: flex;\n    flex-direction: column;\n    justify-content: center;\n    align-items: center;\n    font-family: Arial, Helvetica, sans-serif;\n    width: 100%;\n    padding: 20px 0;\n  }\n\n  .tank-title {\n    font-size: 20px;\n    font-weight: bold;\n    color: #1c40a3ff;\n    letter-spacing: 1.5px;\n    margin-bottom: 15px;\n  }\n\n  /* Sleek Industrial Reactor/Silo Profile */\n  .industrial-vessel {\n    position: relative;\n    width: 110px;\n    height: 200px;\n    background: #f1f5f9;\n    border-radius: 50px 50px 20px 20px;\n    /* Domes the top structure like a silo */\n    overflow: hidden;\n    transition: 0.5s;\n    box-shadow: inset 0 4px 10px rgba(0, 0, 0, 0.1), 0 8px 20px rgba(0, 0, 0, 0.15);\n  }\n\n  /* Top metal dome effect accent */\n  .vessel-cap {\n    position: absolute;\n    top: 0;\n    left: 0;\n    width: 100%;\n    height: 25px;\n    background: rgba(61, 57, 57, 0.05);\n    border-bottom: 2px solid rgba(0, 0, 0, 0.1);\n    z-index: 4;\n    border-radius: 50px 50px 0 0;\n  }\n\n  /* Glass reflection shine layering across the container */\n  .glass-sheen {\n    position: absolute;\n    top: 0;\n    left: 10%;\n    width: 25%;\n    height: 100%;\n    background: linear-gradient(to right, rgba(255, 255, 255, 0.4), rgba(255, 255, 255, 0));\n    z-index: 3;\n    pointer-events: none;\n  }\n\n  /* ---------- Structural State Borders ---------- */\n  .emptyBorder {\n    border: 4px solid #64748B;\n  }\n\n  .yellowBorder {\n    border: 4px solid #FACC15;\n  }\n\n  .greenBorder {\n    border: 4px solid #22C55E;\n  }\n\n  .orangeBorder {\n    border: 4px solid #F97316;\n    animation: warningPulse 1.2s infinite;\n  }\n\n  .redBorder {\n    border: 4px solid #EF4444;\n    animation: dangerBlink 0.8s infinite;\n  }\n\n  /* ---------- Liquid Layer Base Configurations ---------- */\n  .liquid {\n    position: absolute;\n    bottom: 0;\n    width: 100%;\n    transition: height 0.8s cubic-bezier(0.4, 0, 0.2, 1);\n    z-index: 1;\n  }\n\n  .emptyLiquid {\n    background: transparent;\n  }\n\n  .yellowLiquid {\n    background: linear-gradient(to top, #CA8A04, #FDE047);\n  }\n\n  .greenLiquid {\n    background: linear-gradient(to top, #16A34A, #4ADE80);\n  }\n\n  .orangeLiquid {\n    background: linear-gradient(to top, #C2410C, #FB923C);\n  }\n\n  .redLiquid {\n    background: linear-gradient(to top, #DC2626, #F87171);\n  }\n\n  /* Waves for dynamic surface moving layer */\n  .liquid::before {\n    content: \"\";\n    position: absolute;\n    top: -12px;\n    left: -50%;\n    width: 200%;\n    height: 25px;\n    background: rgba(255, 255, 255, 0.4);\n    border-radius: 42%;\n    animation: waveMove 2.5s linear infinite;\n  }\n\n  /* Center Metric Layout Overlay */\n  .percentage {\n    position: absolute;\n    top: 50%;\n    left: 50%;\n    transform: translate(-50%, -50%);\n    font-size: 28px;\n    font-weight: bold;\n    color: #111827;\n    z-index: 5;\n    text-shadow: 0 1px 4px rgba(255, 255, 255, 0.6);\n  }\n\n  /* Information Layout Metrics Footer */\n  .tank-info {\n    margin-top: 15px;\n    text-align: center;\n  }\n\n  .tank-text {\n    font-size: 13px;\n    color: #64748B;\n    font-weight: 500;\n    margin-bottom: 2px;\n  }\n\n  .tank-status {\n    font-size: 15px;\n    font-weight: bold;\n  }\n\n  /* State Driven Text Coloring blocks */\n  .emptyText {\n    color: #64748B;\n  }\n\n  .yellowText {\n    color: #EAB308;\n  }\n\n  .greenText {\n    color: #22C55E;\n  }\n\n  .orangeText {\n    color: #EA580C;\n  }\n\n  .redText {\n    color: #EF4444;\n    animation: textBlink 0.8s infinite;\n  }\n\n  /* ---------- Animation Sets ---------- */\n  @keyframes waveMove {\n    0% {\n      transform: translateX(0);\n    }\n\n    100% {\n      transform: translateX(-50%);\n    }\n  }\n\n  @keyframes dangerBlink {\n\n    0%,\n    100% {\n      box-shadow: 0 0 8px rgba(239, 68, 68, 0.4);\n    }\n\n    50% {\n      box-shadow: 0 0 22px rgba(239, 68, 68, 0.8);\n    }\n  }\n\n  @keyframes warningPulse {\n\n    0%,\n    100% {\n      box-shadow: 0 0 4px rgba(234, 88, 12, 0.3);\n    }\n\n    50% {\n      box-shadow: 0 0 14px rgba(234, 88, 12, 0.6);\n    }\n  }\n\n  @keyframes textBlink {\n\n    0%,\n    100% {\n      opacity: 1;\n    }\n\n    50% {\n      opacity: 0.5;\n    }\n  }\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 490,
+        "y": 1060,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "d9346c97add4dd65",
+        "type": "switch",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "property": "payload",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "900",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 830,
+        "y": 980,
+        "wires": [
+            [
+                "cb92624c742db2a7"
+            ]
+        ]
+    },
+    {
+        "id": "cb92624c742db2a7",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "3019891eb482ad0d",
+        "page": "",
+        "ui": "",
+        "name": "buzzer",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<template>\n    <audio ref=\"alarm\" src=\"/buzzer.wav\"></audio>\n</template>\n\n<script>\n    export default {\n    watch: {\n        msg() {\n            const gas = Number(this.msg.payload);\n\n            if (gas > 900) {\n                this.$refs.alarm.pause();\n                this.$refs.alarm.currentTime = 0;\n                this.$refs.alarm.play();\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 1230,
+        "y": 980,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "e40e918d8b70a053",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "dist_1",
+        "topic": "SSS/room1/distance1",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 110,
+        "y": 1340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bda259d2bb14a666",
+        "type": "mqtt in",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "dist_2",
+        "topic": "SSS/room1/distance2",
+        "qos": "2",
+        "datatype": "auto-detect",
+        "broker": "0a5067ecacc59d8b",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 130,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6f8c8d9299a86ca9",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "function 2",
+        "func": "const THRESHOLD_CM = 20;\nconst topic = msg.topic;\n\n// 1. Initialize state with a real mathematical count variable for Room 1\nlet state = flow.get('room1_state') || {\n    d1: null, d2: null,\n    prev1: false, prev2: false,\n    count: 0\n};\n\n// 2. Capture raw distance values\nif (topic.endsWith('distance1')) {\n    state.d1 = Number(msg.payload);\n} else if (topic.endsWith('distance2')) {\n    state.d2 = Number(msg.payload);\n} else {\n    return null;\n}\n\n// 3. Determine if someone is currently blocking a sensor\nconst now1 = state.d1 !== null && !isNaN(state.d1) && state.d1 < THRESHOLD_CM;\nconst now2 = state.d2 !== null && !isNaN(state.d2) && state.d2 < THRESHOLD_CM;\n\n// 4. Register a clean crossing only on the initial edge trigger\nconst crossed1 = now1 && !state.prev1;\nconst crossed2 = now2 && !state.prev2;\n\n// 5. Directional Logic: Sensor 1 IN, Sensor 2 OUT\nif (crossed1) {\n    state.count += 1; // Increases the people count for Room 1\n} \nif (crossed2) {\n    state.count -= 1; // Decreases the people count for Room 1\n    if (state.count < 0) state.count = 0; // Prevent negative room occupancy\n}\n\n// 6. Save states for edge locking\nstate.prev1 = now1;\nstate.prev2 = now2;\nflow.set('room1_state', state);\n\n// 7. Output formatted payload matching your style\nmsg.payload = {\n    room: \"room1\",\n    distance1: state.d1,\n    distance2: state.d2,\n    count: state.count,\n    occupied: state.count > 0\n};\nmsg.topic = \"processed/room1/count\";\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 1400,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c01b05ee107d388f",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 11",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 1360,
+        "wires": []
+    },
+    {
+        "id": "4384ccfb8903bc0c",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "bd499b463b13af5e",
+        "page": "",
+        "ui": "",
+        "name": "HEAD COUNT",
+        "order": 1,
+        "width": "6",
+        "height": "6",
+        "head": "",
+        "format": "<div class=\"reactor-card\">\n    <!-- Card Header -->\n    <div class=\"card-header\">\n        <div class=\"title-section\">\n            <span class=\"icon\">☢️</span>\n            <div>\n                <h3 class=\"room-title\">REACTOR BAY</h3>\n                <p class=\"room-subtitle\">Room 01 • IoT Sentinel</p>\n            </div>\n        </div>\n        <!-- Occupancy Status Badge -->\n        <span class=\"status-badge\" ng-class=\"msg.payload.occupied ? 'status-occupied' : 'status-vacant'\">\n      {{ msg.payload.occupied ? 'OCCUPIED' : 'VACANT' }}\n    </span>\n    </div>\n\n    <hr class=\"divider\" />\n\n    <!-- Main Highlight: Live Headcount -->\n    <div class=\"headcount-hero\" ng-class=\"{'headcount-warning': msg.payload.count >= 4}\">\n        <div class=\"hero-label\">👥 CURRENT OCCUPANCY</div>\n        <div class=\"hero-val-container\">\n            <span class=\"hero-value\">{{ msg.payload.count ?? 0 }}</span>\n            <span class=\"hero-limit\">/ 70 max</span>\n        </div>\n        <!-- Dynamic Alert Banner inside the headcount card -->\n        <div ng-if=\"msg.payload.count >= 70\" class=\"limit-alert\">\n            ⚠️ MAXIMUM HAZARD CAPACITY REACHED!\n        </div>\n    </div>\n\n    <hr class=\"divider\" />\n\n    <!-- IoT Hardware Monitoring Grid (Ultrasonic Feedbacks) -->\n    <div class=\"sensor-title\">📡 LIVE ULTRASONIC TELEMETRY</div>\n    <div class=\"stats-grid\">\n\n        <!-- Sensor 1 (IN Gate) -->\n        <div class=\"stat-box\" ng-class=\"msg.payload.distance1 < 20 ? 'sensor-active' : 'sensor-idle'\">\n            <div class=\"stat-label\">\n                <span class=\"dot\"></span> Sensor 1 (IN)\n            </div>\n            <div class=\"stat-value\">\n                {{ msg.payload.distance1 !== null ? msg.payload.distance1 : '--' }} <span class=\"unit\">cm</span>\n            </div>\n            <div class=\"stat-limit\">Trigger Threshold: &lt; 20cm</div>\n        </div>\n\n        <!-- Sensor 2 (OUT Gate) -->\n        <div class=\"stat-box\" ng-class=\"msg.payload.distance2 < 20 ? 'sensor-active' : 'sensor-idle'\">\n            <div class=\"stat-label\">\n                <span class=\"dot\"></span> Sensor 2 (OUT)\n            </div>\n            <div class=\"stat-value\">\n                {{ msg.payload.distance2 !== null ? msg.payload.distance2 : '--' }} <span class=\"unit\">cm</span>\n            </div>\n            <div class=\"stat-limit\">Trigger Threshold: &lt; 20cm</div>\n        </div>\n\n    </div>\n</div>\n\n<style scoped>\n    /* Card Base Styling */\n    .reactor-card {\n        background: #0f172a;\n        /* Sleek slate-900 background */\n        color: #f1f5f9;\n        border-radius: 16px;\n        padding: 20px;\n        border: 1px solid #1e293b;\n        font-family: -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif;\n        box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);\n        max-width: 420px;\n        margin: 10px auto;\n    }\n\n    /* Header Section */\n    .card-header {\n        display: flex;\n        justify-content: space-between;\n        align-items: center;\n    }\n\n    .title-section {\n        display: flex;\n        align-items: center;\n        gap: 12px;\n    }\n\n    .icon {\n        font-size: 28px;\n    }\n\n    .room-title {\n        margin: 0;\n        font-size: 18px;\n        font-weight: 700;\n        letter-spacing: 0.5px;\n        color: #ffffff;\n    }\n\n    .room-subtitle {\n        margin: 2px 0 0 0;\n        font-size: 11px;\n        color: #64748b;\n    }\n\n    /* Occupancy Status Badges */\n    .status-badge {\n        font-size: 11px;\n        font-weight: 700;\n        padding: 4px 10px;\n        border-radius: 9999px;\n        letter-spacing: 0.5px;\n    }\n\n    .status-vacant {\n        background: rgba(100, 116, 139, 0.15);\n        color: #94a3b8;\n        border: 1px solid rgba(100, 116, 139, 0.3);\n    }\n\n    .status-occupied {\n        background: rgba(34, 197, 94, 0.15);\n        color: #4ade80;\n        border: 1px solid rgba(34, 197, 94, 0.3);\n        animation: slowPulse 2s infinite;\n    }\n\n    .divider {\n        border: 0;\n        height: 1px;\n        background: #1e293b;\n        margin: 15px 0;\n    }\n\n    /* Headcount Display Area */\n    .headcount-hero {\n        background: #1e293b;\n        border-radius: 12px;\n        padding: 16px;\n        text-align: center;\n        border: 1px solid #334155;\n        transition: all 0.3s ease;\n    }\n\n    .hero-label {\n        font-size: 11px;\n        font-weight: 700;\n        color: #94a3b8;\n        letter-spacing: 1px;\n        margin-bottom: 6px;\n    }\n\n    .hero-val-container {\n        display: flex;\n        justify-content: center;\n        align-items: baseline;\n        gap: 8px;\n    }\n\n    .hero-value {\n        font-size: 48px;\n        font-weight: 800;\n        color: #ffffff;\n    }\n\n    .hero-limit {\n        font-size: 16px;\n        color: #64748b;\n        font-weight: 600;\n    }\n\n    /* Warnings if Count exceeds 4 */\n    .headcount-warning {\n        background: rgba(239, 68, 68, 0.08);\n        border-color: rgba(239, 68, 68, 0.4);\n    }\n\n    .headcount-warning .hero-value {\n        color: #f87171;\n        animation: textFlash 1s infinite alternate;\n    }\n\n    .limit-alert {\n        background: #ef4444;\n        color: #ffffff;\n        font-size: 11px;\n        font-weight: 700;\n        padding: 6px;\n        border-radius: 6px;\n        margin-top: 10px;\n        animation: pulseAlert 0.8s infinite alternate;\n    }\n\n    /* Live Sensor Section */\n    .sensor-title {\n        font-size: 10px;\n        font-weight: 700;\n        color: #64748b;\n        letter-spacing: 1px;\n        margin-bottom: 10px;\n        text-align: center;\n    }\n\n    .stats-grid {\n        display: grid;\n        grid-template-columns: repeat(2, 1fr);\n        gap: 12px;\n    }\n\n    .stat-box {\n        background: #1e293b;\n        border: 1px solid #334155;\n        border-radius: 10px;\n        padding: 12px;\n        transition: all 0.2s ease;\n    }\n\n    .stat-label {\n        font-size: 11px;\n        font-weight: 600;\n        color: #94a3b8;\n        display: flex;\n        align-items: center;\n        gap: 6px;\n    }\n\n    .dot {\n        width: 6px;\n        height: 6px;\n        border-radius: 50%;\n        background: #64748b;\n        display: inline-block;\n    }\n\n    .stat-value {\n        font-size: 22px;\n        font-weight: 700;\n        margin: 4px 0;\n        color: #ffffff;\n    }\n\n    .unit {\n        font-size: 12px;\n        color: #64748b;\n    }\n\n    .stat-limit {\n        font-size: 9px;\n        color: #475569;\n    }\n\n    /* Active Sensor State (When obstacle is within THRESHOLD_CM) */\n    .sensor-active {\n        border-color: #3b82f6;\n        background: rgba(59, 130, 246, 0.06);\n    }\n\n    .sensor-active .dot {\n        background: #3b82f6;\n        box-shadow: 0 0 8px #3b82f6;\n    }\n\n    .sensor-active .stat-value {\n        color: #60a5fa;\n    }\n\n    /* Keyframes */\n    @keyframes slowPulse {\n\n        0%,\n        100% {\n            opacity: 1;\n        }\n\n        50% {\n            opacity: 0.7;\n        }\n    }\n\n    @keyframes textFlash {\n        0% {\n            opacity: 0.8;\n        }\n\n        100% {\n            opacity: 1;\n        }\n    }\n\n    @keyframes pulseAlert {\n        0% {\n            background: #ef4444;\n            box-shadow: 0 0 2px rgba(239, 68, 68, 0.4);\n        }\n\n        100% {\n            background: #b91c1c;\n            box-shadow: 0 0 10px rgba(239, 68, 68, 0.7);\n        }\n    }\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 860,
+        "y": 1440,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b020cb52bd02a036",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "",
+        "page": "",
+        "ui": "f9def7a6eee0faea",
+        "name": "CSS ENTIRE",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<style>\n\n/* Dashboard Background */\nbody{\n    background:#0b1120 !important;\n}\n\n/* Current Conditions Group */\n.nrdb-ui-group{\n    background:#111827 !important;\n    border-radius:20px !important;\n    padding:15px !important;\n    box-shadow:0 8px 25px rgba(0,0,0,.5);\n}\n\n/* Group Title */\n.nrdb-ui-group-title{\n    color:white !important;\n    font-size:28px !important;\n    font-weight:bold !important;\n}\n\n/* Remove white cards behind groups */\n.v-card{\n    background:#111827 !important;\n}\n\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 160,
+        "y": 80,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b472fe941404afeb",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "",
+        "page": "",
+        "ui": "f9def7a6eee0faea",
+        "name": "TITLE COLOR",
+        "order": 0,
+        "width": 0,
+        "height": 0,
+        "head": "",
+        "format": "<style>\n\n/* Current Conditions title */\n.nrdb-ui-group-title {\n    color: #ffffff !important;\n    font-size: 30px !important;\n    font-weight: bold !important;\n}\n\n/* Alternative selector used in some Dashboard 2.0 versions */\n.nrdb-ui-group__title {\n    color: #ffffff !important;\n    font-size: 30px !important;\n    font-weight: bold !important;\n}\n\n</style>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "widget:ui",
+        "className": "",
+        "x": 160,
+        "y": 40,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "b939fc0724fefa25",
+        "type": "join",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "EXECL",
+        "mode": "custom",
+        "build": "object",
+        "property": "payload",
+        "propertyType": "msg",
+        "key": "topic",
+        "joiner": "\\n",
+        "joinerType": "str",
+        "useparts": false,
+        "accumulate": true,
+        "timeout": "2",
+        "count": "4",
+        "reduceRight": false,
+        "reduceExp": "",
+        "reduceInit": "",
+        "reduceInitType": "",
+        "reduceFixup": "",
+        "x": 950,
+        "y": 560,
+        "wires": [
+            [
+                "abcc28cda54aaaab"
+            ]
+        ]
+    },
+    {
+        "id": "abcc28cda54aaaab",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "function 3",
+        "func": "var now = new Date();\n\n// Read sensor values\nvar temperature = Number(msg.payload[\"team3/factory/temperature\"]);\nvar humidity = Number(msg.payload[\"team3/factory/humidity\"]);\nvar gas = Number(msg.payload[\"team3/factory/gas\"]);\nvar distance = Number(msg.payload[\"team3/factory/distance\"]);\n\n// Decide system status\nvar status = \"Normal\";\n\nif (gas > 700) {\n    status = \"Gas Leakage Detected\";\n}\nelse if (gas > 400) {\n    status = \"Gas Level Warning\";\n}\n\nif (temperature > 35) {\n    status = \"High Temperature\";\n}\n\nif (distance < 5) {\n    status = \"Tank Full\";\n}\n\n// Prepare data for Google Sheets\nmsg.payload = {\n\n    date: now.toLocaleDateString('en-GB'),\n\n    time: now.toLocaleTimeString(),\n\n    temperature: temperature,\n\n    humidity: humidity,\n\n    gas: gas,\n\n    distance: distance,\n\n    status: status\n\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1180,
+        "y": 560,
+        "wires": [
+            [
+                "af354520945f1fd4"
+            ]
+        ]
+    },
+    {
+        "id": "bb096b016adbb06c",
+        "type": "http request",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "https://script.google.com/macros/s/AKfycbzxXI77Q8PCjJyCf4e35Tairm6cRcSI_fFsu20tUJJRiaHYYShmXjPL99UaP2JVbXZr/exec",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 1530,
+        "y": 560,
+        "wires": [
+            [
+                "1f8760b2966f2d45"
+            ]
+        ]
+    },
+    {
+        "id": "1f8760b2966f2d45",
+        "type": "debug",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "debug 10",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1740,
+        "y": 560,
+        "wires": []
+    },
+    {
+        "id": "af354520945f1fd4",
+        "type": "delay",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "",
+        "pauseType": "delay",
+        "timeout": "10",
+        "timeoutUnits": "seconds",
+        "rate": "1",
+        "nbRateUnits": "1",
+        "rateUnits": "second",
+        "randomFirst": "1",
+        "randomLast": "5",
+        "randomUnits": "seconds",
+        "drop": false,
+        "allowrate": false,
+        "outputs": 1,
+        "x": 1360,
+        "y": 560,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "caa173d2470c9c4d",
+        "type": "e-mail",
+        "z": "d3e3b5ed5d7621a0",
+        "server": "smtp.gmail.com",
+        "port": "465",
+        "authtype": "BASIC",
+        "saslformat": true,
+        "token": "oauth2Response.access_token",
+        "secure": true,
+        "tls": true,
+        "name": "shreyar102005@gmail.com",
+        "dname": "gas mail",
+        "x": 1240,
+        "y": 1040,
+        "wires": []
+    },
+    {
+        "id": "7101d5c35099f815",
+        "type": "function",
+        "z": "d3e3b5ed5d7621a0",
+        "name": "gas mail",
+        "func": "var gas = Number(msg.payload);\n\nif (gas > 900) {\n\n    msg.topic = \"🚨 ALERT: Gas Leakage Detected in Smart Research Laboratory\";\n\n    msg.payload =\n`Dear Laboratory Staff,\n\nA gas leakage alert has been detected by the Smart Research Laboratory Monitoring System.\n\n----------------------------------------\nGas Concentration : ${gas} PPM\nThreshold Limit   : 700 PPM\nStatus            : DANGER\n----------------------------------------\n\nThe detected gas concentration has exceeded the safe threshold.\n\nImmediate Actions Recommended:\n• Evacuate personnel if necessary.\n• Ensure proper ventilation.\n• Inspect the source of the gas leak.\n• Avoid using electrical switches or open flames.\n• Verify the gas concentration before resuming laboratory activities.\n\nThis is an automated alert generated by the Smart Research Laboratory Monitoring System.\n\nRegards,\nSmart Research Laboratory Monitoring System`;\n\n    return msg;\n}\n\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 840,
+        "y": 1040,
+        "wires": [
+            [
+                "caa173d2470c9c4d"
+            ]
+        ]
+    },
+    {
+        "id": "33c9e06309c94f5a",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "e1483cb89663b83f",
+        "page": "",
+        "ui": "",
+        "name": "humi",
+        "order": 4,
+        "width": "6",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n    <!-- Container where ECharts draws the humidity line graph -->\n    <div ref=\"chart\" style=\"width:100%;height:320px;\"></div>\n</template>\n\n<!-- External library injection required for Dashboard 2.0 to load ECharts -->\n<script src=\"https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js\"></script>\n\n<script>\nexport default {\n    data() {\n        return {\n            chart: null,\n            humidityData: [],\n            timeLabels: []\n        }\n    },\n\n    mounted() {\n        const wait = setInterval(() => {\n            if (window.echarts) {\n                clearInterval(wait);\n                this.chart = echarts.init(this.$refs.chart);\n                this.chart.setOption({\n                    backgroundColor: 'transparent',\n                    title: {\n                        text: '💧 Humidity Trend',\n                        left: 'center',\n                        textStyle: {\n                            color: '#fff',\n                            fontSize: 20\n                        }\n                    },\n                    tooltip: { trigger: 'axis' },\n                    xAxis: {\n                        type: 'category',\n                        data: [],\n                        axisLabel: { color: '#fff' }\n                    },\n                    yAxis: {\n                        type: 'value',\n                        min: 0,    // 0% Relative Humidity\n                        max: 100,  // 100% Relative Humidity maximum\n                        axisLabel: { color: '#fff' },\n                        splitLine: {\n                            lineStyle: {\n                                color: '#2359a5ff'\n                            }\n                        }\n                    },\n                    series: [{\n                        type: 'line',\n                        smooth: true,\n                        data: [],\n                        symbol: 'circle',\n                        symbolSize: 8,\n                        lineStyle: {\n                            width: 4,\n                            color: '#0ea5e9' // Ocean-blue line matching water/humidity\n                        },\n                        areaStyle: {\n                            // Semi-transparent gradient fade under the line\n                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [\n                                { offset: 0, color: 'rgba(14, 165, 233, 0.4)' },\n                                { offset: 1, color: 'rgba(14, 165, 233, 0.0)' }\n                            ])\n                        }\n                    }]\n                });\n            }\n        }, 100);\n    },\n\n    watch: {\n        msg: {\n            deep: true,\n            immediate: true,\n            handler(newMsg) {\n                if (!this.chart || !newMsg || typeof newMsg.payload === 'undefined') return;\n\n                let h = Number(newMsg.payload);\n                if (isNaN(h)) return;\n\n                // Push new data points into the dynamic arrays\n                this.humidityData.push(h);\n                this.timeLabels.push(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));\n\n                // Keep only the 20 most recent readings on screen\n                if (this.humidityData.length > 20) {\n                    this.humidityData.shift();\n                    this.timeLabels.shift();\n                }\n\n                // Push updated dataset directly to the ECharts instance\n                this.chart.setOption({\n                    xAxis: {\n                        data: this.timeLabels\n                    },\n                    series: [{\n                        data: this.humidityData\n                    }]\n                });\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 530,
+        "y": 640,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5f5ad65eb613d344",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "e1483cb89663b83f",
+        "page": "",
+        "ui": "",
+        "name": "gas trend",
+        "order": 2,
+        "width": "6",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n    <!-- Container where ECharts draws the gas concentration graph -->\n    <div ref=\"chart\" style=\"width:100%;height:320px;\"></div>\n</template>\n\n<!-- External library injection required for Dashboard 2.0 to load ECharts -->\n<script src=\"https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js\"></script>\n\n<script>\nexport default {\n    data() {\n        return {\n            chart: null,\n            gasData: [],\n            timeLabels: []\n        }\n    },\n\n    mounted() {\n        const wait = setInterval(() => {\n            if (window.echarts) {\n                clearInterval(wait);\n                this.chart = echarts.init(this.$refs.chart);\n                this.chart.setOption({\n                    backgroundColor: 'transparent',\n                    title: {\n                        text: '☣ Gas Concentration Trend',\n                        left: 'center',\n                        textStyle: {\n                            color: '#fff',\n                            fontSize: 20\n                        }\n                    },\n                    tooltip: { trigger: 'axis' },\n                    xAxis: {\n                        type: 'category',\n                        data: [],\n                        axisLabel: { color: '#fff' }\n                    },\n                    yAxis: {\n                        type: 'value',\n                        min: 0,     // Floor at 0 PPM\n                        max: 1300,  // Standard industrial sensor range limit\n                        axisLabel: { color: '#fff' },\n                        splitLine: {\n                            lineStyle: {\n                                color: '#2359a5ff'\n                            }\n                        }\n                    },\n                    series: [{\n                        type: 'line',\n                        smooth: true,\n                        data: [],\n                        symbol: 'circle',\n                        symbolSize: 8,\n                        lineStyle: {\n                            width: 4,\n                            color: '#eab308' // High-visibility industrial hazard yellow/amber\n                        },\n                        areaStyle: {\n                            // Semi-transparent alert gradient fill under the line chart\n                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [\n                                { offset: 0, color: 'rgba(234, 179, 8, 0.4)' },\n                                { offset: 1, color: 'rgba(234, 179, 8, 0.0)' }\n                            ])\n                        }\n                    }]\n                });\n            }\n        }, 100);\n    },\n\n    watch: {\n        msg: {\n            deep: true,\n            immediate: true,\n            handler(newMsg) {\n                if (!this.chart || !newMsg || typeof newMsg.payload === 'undefined') return;\n\n                let g = Number(newMsg.payload);\n                if (isNaN(g)) return;\n\n                // Track and push the live PPM values\n                this.gasData.push(g);\n                this.timeLabels.push(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));\n\n                // Retain only the most recent 20 readings on screen\n                if (this.gasData.length > 20) {\n                    this.gasData.shift();\n                    this.timeLabels.shift();\n                }\n\n                // Render updates to the UI screen\n                this.chart.setOption({\n                    xAxis: {\n                        data: this.timeLabels\n                    },\n                    series: [{\n                        data: this.gasData\n                    }]\n                });\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 840,
+        "y": 920,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "93a3c81c0015c0e4",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "e1483cb89663b83f",
+        "page": "",
+        "ui": "",
+        "name": "temptrend",
+        "order": 3,
+        "width": "6",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n    <!-- Container where ECharts draws the temperature line graph -->\n    <div ref=\"chart\" style=\"width:100%;height:320px;\"></div>\n</template>\n\n<!-- External library injection required for Dashboard 2.0 to load ECharts -->\n<script src=\"https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js\"></script>\n\n<script>\nexport default {\n    data() {\n        return {\n            chart: null,\n            tempData: [],\n            timeLabels: []\n        }\n    },\n\n    mounted() {\n        const wait = setInterval(() => {\n            if (window.echarts) {\n                clearInterval(wait);\n                this.chart = echarts.init(this.$refs.chart);\n                this.chart.setOption({\n                    backgroundColor: 'transparent',\n                    title: {\n                        text: '🌡 Temperature Trend',\n                        left: 'center',\n                        textStyle: {\n                            color: '#fff',\n                            fontSize: 20\n                        }\n                    },\n                    tooltip: { trigger: 'axis' },\n                    xAxis: {\n                        type: 'category',\n                        data: [],\n                        axisLabel: { color: '#fff' }\n                    },\n                    yAxis: {\n                        type: 'value',\n                        min: 25,   // Capped floor limit at 25°C\n                        max: 40,   // Capped ceiling limit at 40°C\n                        axisLabel: { color: '#fff' },\n                        splitLine: {\n                            lineStyle: {\n                                color: '#2359a5ff'\n                            }\n                        }\n                    },\n                    series: [{\n                        type: 'line',\n                        smooth: true,\n                        data: [],\n                        symbol: 'circle',\n                        symbolSize: 8,\n                        lineStyle: {\n                            width: 4,\n                            color: '#ef4444' // Vibrant thermal red line style\n                        },\n                        areaStyle: {\n                            // Semi-transparent warm gradient fade under the line chart\n                            color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [\n                                { offset: 0, color: 'rgba(239, 68, 68, 0.4)' },\n                                { offset: 1, color: 'rgba(239, 68, 68, 0.0)' }\n                            ])\n                        }\n                    }]\n                });\n            }\n        }, 100);\n    },\n\n    watch: {\n        msg: {\n            deep: true,\n            immediate: true,\n            handler(newMsg) {\n                if (!this.chart || !newMsg || typeof newMsg.payload === 'undefined') return;\n\n                let t = Number(newMsg.payload);\n                if (isNaN(t)) return;\n\n                // Push new temperature array variables\n                this.tempData.push(t);\n                this.timeLabels.push(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));\n\n                // Keep only the 20 most recent readings on screen active\n                if (this.tempData.length > 20) {\n                    this.tempData.shift();\n                    this.timeLabels.shift();\n                }\n\n                // Push configuration array packages straight to the dashboard viewport\n                this.chart.setOption({\n                    xAxis: {\n                        data: this.timeLabels\n                    },\n                    series: [{\n                        data: this.tempData\n                    }]\n                });\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 680,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "2a65148daa677b2b",
+        "type": "ui-template",
+        "z": "d3e3b5ed5d7621a0",
+        "group": "e1483cb89663b83f",
+        "page": "",
+        "ui": "",
+        "name": "tanklevel",
+        "order": 1,
+        "width": "6",
+        "height": "6",
+        "head": "",
+        "format": "<template>\n    <!-- Container where ECharts draws the silo volume graph -->\n    <div ref=\"chart\" style=\"width:100%;height:320px;\"></div>\n</template>\n\n<!-- External library injection required for Dashboard 2.0 to load ECharts -->\n<script src=\"https://cdn.jsdelivr.net/npm/echarts/dist/echarts.min.js\"></script>\n\n<script>\nexport default {\n    data() {\n        return {\n            chart: null,\n            tankData: [],\n            timeLabels: []\n        }\n    },\n\n    mounted() {\n        const wait = setInterval(() => {\n            if (window.echarts) {\n                clearInterval(wait);\n                try {\n                    this.chart = echarts.init(this.$refs.chart);\n                    this.chart.setOption({\n                        backgroundColor: 'transparent',\n                        title: {\n                            text: '🛢 Silo Volume Trend',\n                            left: 'center',\n                            textStyle: {\n                                color: '#fff',\n                                fontSize: 20\n                            }\n                        },\n                        tooltip: { trigger: 'axis' },\n                        xAxis: {\n                            type: 'category',\n                            data: [],\n                            axisLabel: { color: '#fff' }\n                        },\n                        yAxis: {\n                            type: 'value',\n                            min: 100,          // Bottom of the chart is 0%\n                            max: 0,        // Top of the chart is 100%\n                            inverse: false,  // CRITICAL: Forces 100 at the top, 0 at bottom\n                            axisLabel: { color: '#fff' },\n                            splitLine: {\n                                lineStyle: {\n                                    color: '#2359a5ff'\n                                }\n                            }\n                        },\n                        series: [{\n                            type: 'line',\n                            smooth: true,\n                            data: [],\n                            symbol: 'circle',\n                            symbolSize: 8,\n                            lineStyle: {\n                                width: 4,\n                                color: '#22c55e' // Sharp industrial green tracking color\n                            },\n                            areaStyle: {\n                                color: new echarts.graphic.LinearGradient(0, 0, 0, 1, [\n                                    { offset: 0, color: 'rgba(34, 197, 94, 0.4)' },\n                                    { offset: 1, color: 'rgba(34, 197, 94, 0.0)' }\n                                ])\n                            }\n                        }]\n                    });\n                } catch (err) {\n                    console.error(\"ECharts initialization failed:\", err);\n                }\n            }\n        }, 100);\n    },\n\n    watch: {\n        msg: {\n            deep: true,\n            immediate: true,\n            handler(newMsg) {\n                if (!this.chart || !newMsg) return;\n\n                // SMART PARSING: Automatically extracts the target parameter\n                let rawValue = newMsg.payload;\n                \n                if (rawValue !== null && typeof rawValue === 'object') {\n                    rawValue = rawValue.value !== undefined ? rawValue.value : Object.values(rawValue)[0];\n                }\n\n                let parsedNumber = Number(rawValue);\n                if (isNaN(parsedNumber) || rawValue === undefined || rawValue === null) {\n                    return; \n                }\n\n                // NOTE: If the chart looks inverted because your physical sensor measures \n                // empty space instead of liquid height, uncomment the line below:\n                // parsedNumber = 100 - parsedNumber;\n\n                // Push clean data into vectors\n                this.tankData.push(parsedNumber);\n                this.timeLabels.push(new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', second: '2-digit' }));\n\n                // Keep window bound strictly to the last 20 ticks\n                if (this.tankData.length > 20) {\n                    this.tankData.shift();\n                    this.timeLabels.shift();\n                }\n\n                // Safe update to viewport vector map\n                try {\n                    this.chart.setOption({\n                        xAxis: { data: this.timeLabels },\n                        series: [{ data: this.tankData }]\n                    });\n                } catch (updateErr) {\n                    console.error(\"Chart dynamic rendering error:\", updateErr);\n                }\n            }\n        }\n    }\n}\n</script>",
+        "storeOutMessages": true,
+        "passthru": true,
+        "resendOnRefresh": true,
+        "templateScope": "local",
+        "className": "",
+        "x": 480,
+        "y": 1100,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "235c878fc4f3963d",
+        "type": "ui-group",
+        "name": "",
+        "page": "d16acbdb5d76f77e",
+        "width": "12",
+        "height": "12",
+        "order": 1,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "3019891eb482ad0d",
+        "type": "ui-group",
+        "name": "CURRENT CONDITIONS",
+        "page": "d16acbdb5d76f77e",
+        "width": "12",
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "<style>  /* Dashboard Background */ body{     background:#0b1120 !important; }  /* Current Conditions Group */ .nrdb-ui-group{     background:#111827 !important;     border-radius:20px !important;     padding:15px !important;     box-shadow:0 8px 25px rgba(0,0,0,.5); }  /* Group Title */ .nrdb-ui-group-title{     color:white !important;     font-size:28px !important;     font-weight:bold !important; }  /* Remove white cards behind groups */ .v-card{     background:#111827 !important; }  </style>",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "0a5067ecacc59d8b",
+        "type": "mqtt-broker",
+        "name": "SSS",
+        "broker": "broker.hivemq.com",
+        "port": 1883,
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": 4,
+        "keepalive": 60,
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "bd499b463b13af5e",
+        "type": "ui-group",
+        "name": "HEAD COUNT IN THE FACTORY ",
+        "page": "d16acbdb5d76f77e",
+        "width": "12",
+        "height": 1,
+        "order": 4,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "f9def7a6eee0faea",
+        "type": "ui-base",
+        "name": "samsung",
+        "path": "/dashboard",
+        "appIcon": "",
+        "includeClientData": true,
+        "acceptsClientConfig": [
+            "ui-notification",
+            "ui-control"
+        ],
+        "showPathInSidebar": false,
+        "headerContent": "page",
+        "navigationStyle": "default",
+        "titleBarStyle": "default",
+        "showReconnectNotification": true,
+        "notificationDisplayTime": 1,
+        "showDisconnectNotification": true,
+        "allowInstall": false
+    },
+    {
+        "id": "e1483cb89663b83f",
+        "type": "ui-group",
+        "name": "FACTORY HISTORY",
+        "page": "d16acbdb5d76f77e",
+        "width": "12",
+        "height": 1,
+        "order": 3,
+        "showTitle": true,
+        "className": "",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default"
+    },
+    {
+        "id": "d16acbdb5d76f77e",
+        "type": "ui-page",
+        "name": "Overview",
+        "ui": "f9def7a6eee0faea",
+        "path": "/overview",
+        "icon": "factory",
+        "layout": "grid",
+        "theme": "67dc6bdb926992ea",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "order": 1,
+        "className": "",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "67dc6bdb926992ea",
+        "type": "ui-theme",
+        "name": "Chemical Factory",
+        "colors": {
+            "surface": "#ffffff",
+            "primary": "#253293",
+            "bgPage": "#091d4e",
+            "groupBg": "#050505",
+            "groupOutline": "#a79a9a"
+        },
+        "sizes": {
+            "density": "default",
+            "pagePadding": "16px",
+            "groupGap": "16px",
+            "groupBorderRadius": "15px",
+            "widgetGap": "16px"
+        }
+    },
+    {
+        "id": "f319bbf7ffb2c377",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "@flowfuse/node-red-dashboard": "1.30.2",
+            "node-red-node-email": "5.2.5"
+        }
+    }
+]
